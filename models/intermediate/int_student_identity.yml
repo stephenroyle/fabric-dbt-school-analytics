@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: int_student_identity
+    description: >
+      Key map: one row per student with their ID in each system
+      (student records, D365 CRM contact, D365 Finance customer) and which rule linked them.
+    columns:
+      - name: student_id
+        tests: [unique, not_null]
+      - name: contact_id
+        description: Blank for students who enrolled before the CRM went live.
+        tests: [unique]
+      - name: customer_account
+        tests: [unique, not_null]
+      - name: contact_match
+        tests:
+          - accepted_values:
+              values: ['student_id', 'email']
+      - name: customer_match
+        tests:
+          - accepted_values:
+              values: ['student_id', 'crm_account', 'name_campus']
