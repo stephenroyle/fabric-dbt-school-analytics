@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_crm__lead
+    description: "D365 CRM leads (enquiries). Grain: one row per lead."
+    columns:
+      - name: lead_id
+        data_tests: [unique, not_null]
+  - name: stg_crm__contact
+    description: "D365 CRM contacts (people). Grain: one row per contact."
+    columns:
+      - name: contact_id
+        data_tests: [unique, not_null]
+  - name: stg_crm__opportunity
+    description: "D365 CRM opportunities, used as applications. Grain: one row per application."
+    columns:
+      - name: opportunity_id
+        data_tests: [unique, not_null]
+  - name: stg_crm__campaign
+    description: "D365 CRM marketing campaigns. Grain: one row per campaign."
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+  - name: stg_crm__campaignactivity
+    description: "D365 CRM campaign activities carrying monthly campaign cost. Grain: one row per campaign per month."
+    columns:
+      - name: activity_id
+        data_tests: [unique, not_null]
+  - name: stg_crm__ub_student
+    description: "Student records (custom D365 CRM table). Grain: one row per student."
+    columns:
+      - name: student_id
+        data_tests: [unique, not_null]
+  - name: stg_crm__ub_termenrolment
+    description: "Student status per term (custom D365 CRM table). Grain: one row per student per term."
+    columns:
+      - name: enrolment_id
+        data_tests: [unique, not_null]
+  - name: stg_crm__ub_surveyresponse
+    description: "Annual student satisfaction survey responses. Grain: one row per response."
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+  - name: stg_crm__ub_programme
+    description: "Programme reference list. Grain: one row per programme."
+    columns:
+      - name: programme_code
+        data_tests: [unique, not_null]

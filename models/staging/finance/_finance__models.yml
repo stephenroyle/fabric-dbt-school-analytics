@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_finance__custtable
+    description: "D365 Finance customers (students as customers). Grain: one row per customer."
+    columns:
+      - name: customer_account
+        data_tests: [unique, not_null]
+  - name: stg_finance__custinvoicejour
+    description: "D365 Finance invoice headers. Grain: one row per invoice."
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+  - name: stg_finance__custinvoicetrans
+    description: "D365 Finance invoice lines. Grain: one row per invoice line."
+  - name: stg_finance__custtrans
+    description: "D365 Finance customer transactions (invoices +, payments -). Grain: one row per customer transaction."
+    columns:
+      - name: customer_trans_recid
+        data_tests: [unique, not_null]
+  - name: stg_finance__custsettlement
+    description: "D365 Finance settlements linking payments to invoices. Grain: one row per settlement."
+    columns:
+      - name: settlement_recid
+        data_tests: [unique, not_null]
+  - name: stg_finance__generaljournalaccountentry
+    description: "D365 Finance general ledger, summarised per month. Grain: one row per legal entity, account, cost centre and month."
+  - name: stg_finance__mainaccount
+    description: "D365 Finance chart of accounts. Grain: one row per account."
+    columns:
+      - name: main_account
+        data_tests: [unique, not_null]
+  - name: stg_finance__budgettransactionline
+    description: "D365 Finance budget lines; statistical account 900100 holds intake targets. Grain: one row per budget line."
+  - name: stg_finance__exchangerate
+    description: "D365 Finance daily exchange rates (imported from the ECB). Grain: one row per currency pair per business day."
+  - name: stg_finance__legalentity_campus
+    description: "Legal entities and the campuses they run. Grain: one row per campus."
+    columns:
+      - name: campus_code
+        data_tests: [unique, not_null]

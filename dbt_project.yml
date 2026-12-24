@@ -1,0 +1,27 @@
+name: school_analytics
+version: "1.0.0"
+config-version: 2
+profile: default
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+vars:
+  raw_lakehouse: ub_raw          # name of the Lakehouse holding the landed CSV tables
+  data_start: "2022-09-01"       # earliest source date (invoices, student records)
+  report_start: "2024-09-01"     # reporting window, locked 24 Dec
+  report_end: "2027-08-31"
+  actuals_end: "2026-11-30"      # extract date: no actuals after this
+
+models:
+  school_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

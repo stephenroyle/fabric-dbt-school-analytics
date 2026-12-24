@@ -1,0 +1,53 @@
+version: 2
+
+sources:
+  - name: crm
+    description: D365 CRM tables landed in the Lakehouse (Fabric Link style).
+    database: "{{ var('raw_lakehouse') }}"
+    schema: dbo
+    tables:
+      - name: lead
+        description: D365 CRM leads (enquiries).
+      - name: contact
+        description: D365 CRM contacts (people).
+      - name: opportunity
+        description: D365 CRM opportunities, used as applications.
+      - name: campaign
+        description: D365 CRM marketing campaigns.
+      - name: campaignactivity
+        description: D365 CRM campaign activities carrying monthly campaign cost.
+      - name: ub_student
+        description: Student records (custom D365 CRM table).
+      - name: ub_termenrolment
+        description: Student status per term (custom D365 CRM table).
+      - name: ub_surveyresponse
+        description: Annual student satisfaction survey responses.
+      - name: ub_programme
+        description: Programme reference list.
+      - name: optionsetmetadata
+        description: Choice labels for integer-coded columns.
+  - name: finance
+    description: D365 Finance tables landed in the Lakehouse (Fabric Link style).
+    database: "{{ var('raw_lakehouse') }}"
+    schema: dbo
+    tables:
+      - name: custtable
+        description: D365 Finance customers (students as customers).
+      - name: custinvoicejour
+        description: D365 Finance invoice headers.
+      - name: custinvoicetrans
+        description: D365 Finance invoice lines.
+      - name: custtrans
+        description: D365 Finance customer transactions (invoices +, payments -).
+      - name: custsettlement
+        description: D365 Finance settlements linking payments to invoices.
+      - name: generaljournalaccountentry
+        description: D365 Finance general ledger, summarised per month.
+      - name: mainaccount
+        description: D365 Finance chart of accounts.
+      - name: budgettransactionline
+        description: D365 Finance budget lines; statistical account 900100 holds intake targets.
+      - name: exchangerate
+        description: D365 Finance daily exchange rates (imported from the ECB).
+      - name: legalentity_campus
+        description: Legal entities and the campuses they run.
