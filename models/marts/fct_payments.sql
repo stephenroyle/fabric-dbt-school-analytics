@@ -8,7 +8,7 @@ with payments as (
     where transaction_type = 'Payment'
 ),
 
-identity as (
+student_ids as (
     select student_id, customer_account
     from {{ ref('int_student_identity') }}
 ),
@@ -32,7 +32,7 @@ select
     fx.avg_rate                                                     as fx_rate,
     cast(-p.amount * fx.avg_rate as decimal(18, 6))                 as payment_amount_eur
 from payments as p
-left join identity as i
+left join student_ids as i
     on p.customer_account = i.customer_account
 left join fx
     on p.currency_code = fx.currency_code

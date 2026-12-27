@@ -13,7 +13,7 @@ headers as (
     from {{ ref('stg_finance__custinvoicejour') }}
 ),
 
-identity as (
+student_ids as (
     select student_id, customer_account
     from {{ ref('int_student_identity') }}
 ),
@@ -46,7 +46,7 @@ select
 from lines as l
 inner join headers as h
     on l.invoice_id = h.invoice_id
-left join identity as i
+left join student_ids as i
     on h.customer_account = i.customer_account
 left join fx
     on l.currency_code = fx.currency_code

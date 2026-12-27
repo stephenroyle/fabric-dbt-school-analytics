@@ -3,7 +3,7 @@
 --   * every enrolled student (from the key map, with their CRM and Finance IDs), plus
 --   * every CRM contact who never became a student (enquirers), so the funnel can use it too.
 -- student_key = student ID for students, CRM contact ID for enquirers.
-with identity as (
+with student_ids as (
     select student_id, contact_id, contact_match, customer_account, customer_match
     from {{ ref('int_student_identity') }}
 ),
@@ -36,7 +36,7 @@ enrolled as (
         1                                                   as is_student,
         i.contact_match,
         i.customer_match
-    from identity as i
+    from student_ids as i
     inner join students as s
         on i.student_id = s.student_id
 ),
@@ -59,7 +59,7 @@ enquirers as (
         cast(null as varchar(20))                           as customer_match
     from contacts as c
     where c.contact_id not in (
-        select contact_id from identity where contact_id is not null
+        select contact_id from student_ids where contact_id is not null
     )
 )
 

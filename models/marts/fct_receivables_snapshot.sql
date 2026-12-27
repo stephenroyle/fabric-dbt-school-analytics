@@ -48,7 +48,7 @@ balances as (
              im.due_date, im.currency_code, im.legal_entity, im.month_end, im.invoice_amount
 ),
 
-identity as (
+student_ids as (
     select student_id, customer_account
     from {{ ref('int_student_identity') }}
 ),
@@ -80,7 +80,7 @@ select
     fx.closing_rate                                                 as fx_rate,
     cast(b.open_amount_local * fx.closing_rate as decimal(18, 6))   as open_amount_eur
 from balances as b
-left join identity as i
+left join student_ids as i
     on b.customer_account = i.customer_account
 left join fx
     on b.currency_code = fx.currency_code
