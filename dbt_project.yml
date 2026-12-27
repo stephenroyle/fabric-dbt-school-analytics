@@ -8,7 +8,7 @@ macro-paths: ["macros"]
 test-paths: ["tests"]
 
 vars:
-  raw_lakehouse: ub_raw          # name of the Lakehouse holding the landed CSV tables
+  raw_lakehouse: eubs_raw          # name of the Lakehouse holding the landed CSV tables
   data_start: "2022-09-01"       # earliest source date (invoices, student records)
   report_start: "2024-09-01"     # reporting window, locked 24 Dec
   report_end: "2027-08-31"

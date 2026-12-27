@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: dim_student
+    description: "One row per person: every enrolled student (with CRM and Finance IDs) plus every CRM enquirer who never enrolled."
+    columns:
+      - name: student_key
+        data_tests: [unique, not_null]
+      - name: customer_account
+        data_tests: [unique]
+
+  - name: dim_programme
+    description: "One row per programme."
+    columns:
+      - name: programme_key
+        data_tests: [unique, not_null]
+
+  - name: dim_campus
+    description: "One row per campus, with the legal entity that bills it."
+    columns:
+      - name: campus_key
+        data_tests: [unique, not_null]
+
+  - name: dim_account
+    description: "One row per D365 Finance main account, with the sign used for reporting."
+    columns:
+      - name: account_key
+        data_tests: [unique, not_null]
+
+  - name: dim_cost_centre
+    description: "One row per cost centre."
+    columns:
+      - name: cost_centre_key
+        data_tests: [unique, not_null]
+
+  - name: dim_intake
+    description: "One row per intake (October and February starts)."
+    columns:
+      - name: intake_key
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: "One row per day, Sep 2022 to Aug 2027, with fiscal (Sep-Aug) and academic (Oct-Sep) years."
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: fct_invoice_lines
+    description: "Grain: one row per invoice line (tuition or scholarship). EUR at the monthly average rate, matching the ledger."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [invoice_id, line_number]
+    columns:
+      - name: student_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_student'), field: student_key}
+      - name: programme_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_programme'), field: programme_key}
+      - name: campus_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_campus'), field: campus_key}
+      - name: intake_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_intake'), field: intake_key}
+      - name: invoice_date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: line_amount_eur
+        data_tests: [not_null]
+
+  - name: fct_payments
+    description: "Grain: one row per payment received. EUR at the monthly average rate."
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: student_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_student'), field: student_key}
+      - name: payment_date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: payment_amount_eur
+        data_tests: [not_null]
+
+  - name: fct_receivables_snapshot
+    description: "Grain: one row per open invoice per month end. EUR at the month-end closing rate."
+    columns:
+      - name: student_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_student'), field: student_key}
+      - name: snapshot_date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: ageing_bucket
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['0 Not yet due', '1-30 days', '31-60 days', '61-90 days', '90+ days']
+
+  - name: fct_gl_budget_actual
+    description: "Grain: one row per account x cost centre x legal entity x month. Actual and budget in report signs (revenue and costs positive)."
+    columns:
+      - name: account_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_account'), field: account_key}
+      - name: cost_centre_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_cost_centre'), field: cost_centre_key}
+      - name: month_date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}

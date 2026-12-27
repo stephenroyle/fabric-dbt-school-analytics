@@ -20,7 +20,7 @@ select
     date_day,
     year(date_day)                                             as calendar_year,
     month(date_day)                                            as month_number,
-    datename(month, date_day)                                  as month_name,
+    cast(datename(month, date_day) as varchar(10))             as month_name,  -- Fabric has no nvarchar; datename returns it
     datefromparts(year(date_day), month(date_day), 1)          as month_start,
     eomonth(date_day)                                          as month_end,
     case when month(date_day) >= 9 then year(date_day) + 1 else year(date_day) end as fiscal_year,
