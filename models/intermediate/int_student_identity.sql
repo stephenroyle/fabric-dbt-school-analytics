@@ -22,8 +22,8 @@ custtable as (
         -- "Rossi, Omar" -> "omar rossi"; "Omar Rossi" -> "omar rossi"
         lower(trim(
             case when customer_name like '%,%'
-                 then trim(substring(customer_name, charindex(',', customer_name) + 1, 200))
-                      + ' ' + left(customer_name, charindex(',', customer_name) - 1)
+                 then concat(trim(substring(customer_name, charindex(',', customer_name) + 1, 200)),
+                             ' ', left(customer_name, charindex(',', customer_name) - 1))
                  else customer_name
             end
         )) as name_key
@@ -93,7 +93,7 @@ student_customers as (
     left join legal_entities as le
         on s.campus_code = le.campus_code
     left join unclaimed_customers as u
-        on lower(trim(s.first_name + ' ' + s.last_name)) = u.name_key
+        on lower(trim(concat(s.first_name, ' ', s.last_name))) = u.name_key
         and le.legal_entity = u.legal_entity
         and fs.customer_account is null
 )
