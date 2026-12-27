@@ -16,7 +16,7 @@ monthly as (
     select
         currency_code,
         month_start,
-        cast(avg(rate) as decimal(18, 8)) as avg_rate,
+        cast(avg(cast(rate as decimal(28, 12))) as decimal(28, 12)) as avg_rate,
         max(rate_date)                    as last_rate_date
     from rates
     group by currency_code, month_start
