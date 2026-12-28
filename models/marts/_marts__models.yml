@@ -133,6 +133,94 @@ models:
           - relationships:
               arguments: {to: ref('dim_date'), field: date_key}
 
+  # ---- Recruitment funnel (D365 CRM) ----
+  - name: dim_campaign
+    description: "One row per CRM marketing campaign, plus a '(No campaign)' row for direct enquiries."
+    columns:
+      - name: campaign_key
+        data_tests: [unique, not_null]
+
+  - name: fct_leads
+    description: "Grain: one row per CRM lead (enquiry). Top of the funnel."
+    columns:
+      - name: lead_id
+        data_tests: [unique, not_null]
+      - name: student_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_student'), field: student_key}
+      - name: campaign_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_campaign'), field: campaign_key}
+      - name: programme_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_programme'), field: programme_key}
+      - name: campus_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_campus'), field: campus_key}
+      - name: intake_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_intake'), field: intake_key}
+      - name: created_date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: lead_state
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Open', 'Qualified', 'Disqualified']}
+
+  - name: fct_applications
+    description: "Grain: one row per application (CRM opportunity). Accumulating snapshot with a date per funnel milestone."
+    columns:
+      - name: application_id
+        data_tests: [unique, not_null]
+      - name: student_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_student'), field: student_key}
+      - name: lead_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('fct_leads'), field: lead_id}
+      - name: campaign_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_campaign'), field: campaign_key}
+      - name: programme_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_programme'), field: programme_key}
+      - name: campus_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_campus'), field: campus_key}
+      - name: intake_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_intake'), field: intake_key}
+
+  - name: fct_marketing_spend
+    description: "Grain: one row per CRM campaign activity, with actual cost in EUR."
+    columns:
+      - name: activity_id
+        data_tests: [unique, not_null]
+      - name: campaign_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_campaign'), field: campaign_key}
+
   # ---- Enrolment & retention (student records) ----
   - name: fct_term_enrolments
     description: "Grain: one row per student per term. Retention rate = sum(continued_next_term) / sum(is_retention_eligible)."
