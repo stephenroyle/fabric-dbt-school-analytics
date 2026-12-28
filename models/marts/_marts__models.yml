@@ -21,6 +21,12 @@ models:
       - name: campus_key
         data_tests: [unique, not_null]
 
+  - name: dim_legal_entity
+    description: "One row per D365 Finance legal entity (UBES, UBCH, UBDE). Lets one slicer filter invoices, payments, receivables and the ledger."
+    columns:
+      - name: legal_entity_key
+        data_tests: [unique, not_null]
+
   - name: dim_account
     description: "One row per D365 Finance main account, with the sign used for reporting."
     columns:
@@ -126,3 +132,38 @@ models:
         data_tests:
           - relationships:
               arguments: {to: ref('dim_date'), field: date_key}
+
+  # ---- Enrolment & retention (student records) ----
+  - name: fct_term_enrolments
+    description: "Grain: one row per student per term. Retention rate = sum(continued_next_term) / sum(is_retention_eligible)."
+    data_tests:
+      - unique_combination:
+          arguments: {columns: ['student_key', 'term_number']}
+    columns:
+      - name: enrolment_id
+        data_tests: [unique, not_null]
+      - name: student_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_student'), field: student_key}
+      - name: programme_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_programme'), field: programme_key}
+      - name: campus_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_campus'), field: campus_key}
+      - name: intake_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_intake'), field: intake_key}
+      - name: term_start_date_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: enrolment_status
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Enrolled', 'Passed', 'Completed', 'Withdrawn']}
