@@ -1,0 +1,45 @@
+version: 2
+
+seeds:
+  - name: metric_glossary
+    description: >
+      Business glossary of the 49 Power BI measures in the EUBS Analytics semantic model:
+      one row per measure, with plain-English meaning, DAX and how it works.
+      Source of truth for the Glossary reference page in the report.
+    config:
+      schema: marts
+      column_types:
+        id: int
+        metric_id: varchar(10)
+        metric_category: varchar(50)
+        metric_name: varchar(100)
+        tables_used: varchar(200)
+        description: varchar(500)
+        measure_breakdown: varchar(1000)
+        measure_dax: varchar(1000)
+    columns:
+      - name: id
+        description: Display order for the glossary page (1–49).
+        data_tests:
+          - unique
+          - not_null
+      - name: metric_id
+        description: Glossary ID, by category in build order (e.g. REV-01, IMP-06).
+        data_tests:
+          - unique
+          - not_null
+      - name: metric_category
+        description: Area the measure belongs to (Revenue, Collections, Receivables, P&L & budget, Recruitment funnel, Marketing, Enrolment & retention, Impact).
+      - name: metric_name
+        description: Measure name exactly as in the semantic model.
+        data_tests:
+          - unique
+          - not_null
+      - name: tables_used
+        description: Fact and dimension tables the measure reads.
+      - name: description
+        description: Plain-English meaning for business users.
+      - name: measure_breakdown
+        description: Technical explanation of how the DAX works.
+      - name: measure_dax
+        description: The measure's DAX expression.
